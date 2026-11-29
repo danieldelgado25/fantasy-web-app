@@ -1,6 +1,15 @@
 {
- "generated_at": "2026-11-28T16:53:35+00:00",
+ "generated_at": "2026-11-29T16:56:57+00:00",
  "players": [
+  {
+   "player_id": "00-0038608",
+   "player_name": "Kayshon Boutte",
+   "team": "HOU",
+   "week": 12,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Hip",
+   "first_seen": "2026-11-28T16:53:35+00:00"
+  },
   {
    "player_id": "00-0040172",
    "player_name": "Jordan Watkins",
@@ -8,6 +17,15 @@
    "week": 12,
    "injury_status": "Out",
    "injury_note": "Out \u00b7 Did not practice \u00b7 Groin",
+   "first_seen": "2026-11-28T16:53:35+00:00"
+  },
+  {
+   "player_id": "00-0037741",
+   "player_name": "Jahan Dotson",
+   "team": "ATL",
+   "week": 12,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Hamstring",
    "first_seen": "2026-11-28T16:53:35+00:00"
   },
   {
@@ -56,24 +74,6 @@
    "first_seen": "2026-11-28T16:53:35+00:00"
   },
   {
-   "player_id": "00-0038608",
-   "player_name": "Kayshon Boutte",
-   "team": "HOU",
-   "week": 12,
-   "injury_status": "Out",
-   "injury_note": "Out \u00b7 Did not practice \u00b7 Hip",
-   "first_seen": "2026-11-28T16:53:35+00:00"
-  },
-  {
-   "player_id": "00-0037741",
-   "player_name": "Jahan Dotson",
-   "team": "ATL",
-   "week": 12,
-   "injury_status": "Out",
-   "injury_note": "Out \u00b7 Did not practice \u00b7 Hamstring",
-   "first_seen": "2026-11-28T16:53:35+00:00"
-  },
-  {
    "player_id": "00-0041044",
    "player_name": "Zachariah Branch",
    "team": "ATL",
@@ -89,15 +89,6 @@
    "week": 12,
    "injury_status": "Doubtful",
    "injury_note": "Doubtful \u00b7 Did not practice \u00b7 Hamstring",
-   "first_seen": "2026-11-28T16:53:35+00:00"
-  },
-  {
-   "player_id": "00-0040237",
-   "player_name": "Tez Johnson",
-   "team": "TB",
-   "week": 12,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Illness",
    "first_seen": "2026-11-28T16:53:35+00:00"
   },
   {
@@ -146,6 +137,15 @@
    "first_seen": "2026-11-26T18:26:11+00:00"
   },
   {
+   "player_id": "00-0038090",
+   "player_name": "Skyy Moore",
+   "team": "GB",
+   "week": 12,
+   "injury_status": "Questionable",
+   "injury_note": "Questionable \u00b7 Limited practice \u00b7 Ankle",
+   "first_seen": "2026-11-25T18:39:21+00:00"
+  },
+  {
    "player_id": "00-0037091",
    "player_name": "Bo Melton",
    "team": "GB",
@@ -155,13 +155,13 @@
    "first_seen": "2026-11-25T18:39:21+00:00"
   },
   {
-   "player_id": "00-0038090",
-   "player_name": "Skyy Moore",
-   "team": "GB",
+   "player_id": "00-0037816",
+   "player_name": "Romeo Doubs",
+   "team": "NE",
    "week": 12,
-   "injury_status": "Questionable",
-   "injury_note": "Questionable \u00b7 Limited practice \u00b7 Ankle",
-   "first_seen": "2026-11-25T18:39:21+00:00"
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-23T20:14:27+00:00"
   },
   {
    "player_id": "00-0038393",
@@ -176,15 +176,6 @@
    "player_id": "00-0039751",
    "player_name": "Jordan Whittington",
    "team": "LA",
-   "week": 12,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-23T20:14:27+00:00"
-  },
-  {
-   "player_id": "00-0037816",
-   "player_name": "Romeo Doubs",
-   "team": "NE",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -299,9 +290,9 @@
    "first_seen": "2026-11-09T18:49:04+00:00"
   },
   {
-   "player_id": "00-0040953",
-   "player_name": "Jeff Caldwell",
-   "team": "KC",
+   "player_id": "00-0040582",
+   "player_name": "Arian Smith",
+   "team": "NYJ",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -317,9 +308,18 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0040582",
-   "player_name": "Arian Smith",
-   "team": "NYJ",
+   "player_id": "00-0040164",
+   "player_name": "Jaylin Lane",
+   "team": "WAS",
+   "week": 12,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0040953",
+   "player_name": "Jeff Caldwell",
+   "team": "KC",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -353,15 +353,6 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0033307",
-   "player_name": "Kendrick Bourne",
-   "team": "ARI",
-   "week": 12,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
    "player_id": "00-0039623",
    "player_name": "Mason Tipton",
    "team": "NO",
@@ -389,18 +380,18 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0039916",
-   "player_name": "Ricky Pearsall",
-   "team": "SF",
+   "player_id": "00-0033307",
+   "player_name": "Kendrick Bourne",
+   "team": "ARI",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0040164",
-   "player_name": "Jaylin Lane",
-   "team": "WAS",
+   "player_id": "00-0040138",
+   "player_name": "Jaylin Noel",
+   "team": "HOU",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -425,8 +416,8 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0040138",
-   "player_name": "Jaylin Noel",
+   "player_id": "00-0040130",
+   "player_name": "Jayden Higgins",
    "team": "HOU",
    "week": 12,
    "injury_status": "IR",
@@ -434,9 +425,9 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0040130",
-   "player_name": "Jayden Higgins",
-   "team": "HOU",
+   "player_id": "00-0040120",
+   "player_name": "Jimmy Holiday",
+   "team": "KC",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -479,9 +470,9 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0040120",
-   "player_name": "Jimmy Holiday",
-   "team": "KC",
+   "player_id": "00-0039916",
+   "player_name": "Ricky Pearsall",
+   "team": "SF",
    "week": 12,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
