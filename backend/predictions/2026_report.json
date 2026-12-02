@@ -11,7 +11,8 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
   "live": {
     "scores": [
@@ -81,33 +82,50 @@
       {
         "week": 12,
         "predicted": 20,
-        "played": 7,
-        "targets_mae": 2.004285714285714,
-        "targets_baseline_mae": 3.2399999999999998,
-        "rec_mae": 1.7014285714285715,
-        "rec_baseline_mae": 2.712857142857143,
-        "rec_yds_mae": 26.244285714285713,
-        "rec_yds_baseline_mae": 33.18857142857143,
-        "rec_td_mae": 0.5142857142857143,
-        "rec_td_baseline_mae": 0.8099999999999999,
-        "carries_mae": 0.3114285714285714,
-        "carries_baseline_mae": 0.23857142857142857,
-        "rushing_yards_mae": 2.2585714285714285,
-        "rushing_yards_baseline_mae": 1.5714285714285714,
-        "ppr_points_mae": 4.859999999999999,
-        "ppr_points_baseline_mae": 7.305714285714286,
-        "rank_correlation": 0.07142857142857142,
-        "baseline_rank_correlation": 0.14285714285714285
+        "played": 18,
+        "targets_mae": 2.2716666666666665,
+        "targets_baseline_mae": 2.6483333333333334,
+        "rec_mae": 1.7877777777777777,
+        "rec_baseline_mae": 2.2044444444444444,
+        "rec_yds_mae": 33.121111111111105,
+        "rec_yds_baseline_mae": 35.66555555555556,
+        "rec_td_mae": 0.44777777777777783,
+        "rec_td_baseline_mae": 0.5366666666666666,
+        "carries_mae": 0.25277777777777777,
+        "carries_baseline_mae": 0.14833333333333332,
+        "rushing_yards_mae": 1.3516666666666666,
+        "rushing_yards_baseline_mae": 0.7033333333333334,
+        "ppr_points_mae": 4.880555555555556,
+        "ppr_points_baseline_mae": 5.992777777777778,
+        "rank_correlation": 0.17139909356915062,
+        "baseline_rank_correlation": -0.055756331642976706
       },
       {
         "week": 13,
         "predicted": 20,
         "played": 0
+      },
+      {
+        "week": 14,
+        "predicted": 20,
+        "played": 0
       }
     ],
     "gate": {
-      "passed": false,
-      "reason": "needs 4 finished weeks, has 3"
+      "passed": true,
+      "weeks": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "mae": 6.756,
+      "baseline_mae": 7.901,
+      "rank_correlation": 0.319,
+      "baseline_rank_correlation": 0.105,
+      "all_predictions_made": true,
+      "beats_baseline": true,
+      "ranks_better_than_baseline": true
     }
   },
   "replay": {

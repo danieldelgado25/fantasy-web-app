@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T16:56:56+00:00",
+ "generated_at": "2026-12-02T05:47:28+00:00",
  "season": 2026,
  "top_n": 20,
  "live": {
@@ -30,10 +30,19 @@
     "baseline_mae": 7.51,
     "rank_correlation": 0.26,
     "baseline_rank_correlation": 0.08
+   },
+   {
+    "week": 12,
+    "predicted": 20,
+    "played": 18,
+    "mae": 4.88,
+    "baseline_mae": 5.99,
+    "rank_correlation": 0.17,
+    "baseline_rank_correlation": -0.06
    }
   ],
-  "passed": false,
-  "reason": "needs 4 finished weeks, has 3"
+  "passed": true,
+  "reason": null
  },
  "replay": {
   "weeks": [
