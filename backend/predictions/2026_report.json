@@ -12,7 +12,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "live": {
     "scores": [
@@ -103,23 +104,23 @@
       {
         "week": 13,
         "predicted": 20,
-        "played": 15,
-        "targets_mae": 2.8293333333333326,
-        "targets_baseline_mae": 3.156,
-        "rec_mae": 2.357999999999999,
-        "rec_baseline_mae": 2.4886666666666666,
-        "rec_yds_mae": 47.61133333333334,
-        "rec_yds_baseline_mae": 49.77866666666667,
-        "rec_td_mae": 0.526,
-        "rec_td_baseline_mae": 0.5326666666666667,
-        "carries_mae": 0.16333333333333336,
-        "carries_baseline_mae": 0.13333333333333333,
-        "rushing_yards_mae": 1.076,
-        "rushing_yards_baseline_mae": 0.7106666666666667,
-        "ppr_points_mae": 9.801333333333334,
-        "ppr_points_baseline_mae": 10.416666666666666,
-        "rank_correlation": 0.4392857142857143,
-        "baseline_rank_correlation": 0.3431636759025974
+        "played": 18,
+        "targets_mae": 3.0994444444444444,
+        "targets_baseline_mae": 3.537222222222222,
+        "rec_mae": 2.483333333333333,
+        "rec_baseline_mae": 2.8144444444444443,
+        "rec_yds_mae": 46.730000000000004,
+        "rec_yds_baseline_mae": 51.66777777777778,
+        "rec_td_mae": 0.523888888888889,
+        "rec_td_baseline_mae": 0.5733333333333334,
+        "carries_mae": 0.1661111111111111,
+        "carries_baseline_mae": 0.12944444444444445,
+        "rushing_yards_mae": 1.0822222222222222,
+        "rushing_yards_baseline_mae": 0.7033333333333334,
+        "ppr_points_mae": 9.691666666666666,
+        "ppr_points_baseline_mae": 11.006111111111112,
+        "rank_correlation": 0.32094943240454077,
+        "baseline_rank_correlation": 0.1786267661895365
       },
       {
         "week": 14,
@@ -128,22 +129,22 @@
       },
       {
         "week": 15,
-        "predicted": 5,
+        "predicted": 12,
         "played": 0
       }
     ],
     "gate": {
       "passed": true,
       "weeks": [
-        9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "mae": 6.756,
-      "baseline_mae": 7.901,
-      "rank_correlation": 0.319,
-      "baseline_rank_correlation": 0.105,
+      "mae": 7.323,
+      "baseline_mae": 8.557,
+      "rank_correlation": 0.287,
+      "baseline_rank_correlation": 0.122,
       "all_predictions_made": true,
       "beats_baseline": true,
       "ranks_better_than_baseline": true
