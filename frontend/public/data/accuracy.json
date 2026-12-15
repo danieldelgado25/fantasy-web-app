@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T23:47:50+00:00",
+ "generated_at": "2026-12-15T05:07:20+00:00",
  "season": 2026,
  "top_n": 20,
  "live": {
@@ -48,6 +48,15 @@
     "baseline_mae": 11.01,
     "rank_correlation": 0.32,
     "baseline_rank_correlation": 0.18
+   },
+   {
+    "week": 14,
+    "predicted": 20,
+    "played": 19,
+    "mae": 7.4,
+    "baseline_mae": 6.94,
+    "rank_correlation": 0.49,
+    "baseline_rank_correlation": 0.36
    }
   ],
   "passed": true,
