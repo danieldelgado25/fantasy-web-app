@@ -1,19 +1,55 @@
 {
- "generated_at": "2026-12-17T15:05:05+00:00",
+ "generated_at": "2026-12-18T15:00:30+00:00",
  "players": [
   {
-   "player_id": "00-0040729",
-   "player_name": "Jack Bech",
-   "team": "LV",
+   "player_id": "00-0040024",
+   "player_name": "Darius Cooper",
+   "team": "PHI",
+   "week": 15,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Knee",
+   "first_seen": "2026-12-18T15:00:30+00:00"
+  },
+  {
+   "player_id": "00-0033921",
+   "player_name": "Chris Godwin Jr.",
+   "team": "TB",
+   "week": 15,
+   "injury_status": "DNP",
+   "injury_note": "Did not practice \u00b7 Shoulder",
+   "first_seen": "2026-12-18T15:00:30+00:00"
+  },
+  {
+   "player_id": "00-0041040",
+   "player_name": "Antonio Williams",
+   "team": "WAS",
+   "week": 15,
+   "injury_status": "DNP",
+   "injury_note": "Did not practice \u00b7 Knee",
+   "first_seen": "2026-12-18T15:00:30+00:00"
+  },
+  {
+   "player_id": "00-0037801",
+   "player_name": "KaVontae Turpin",
+   "team": "DAL",
+   "week": 15,
+   "injury_status": "DNP",
+   "injury_note": "Did not practice \u00b7 Toe",
+   "first_seen": "2026-12-17T15:05:05+00:00"
+  },
+  {
+   "player_id": "00-0041037",
+   "player_name": "Denzel Boston",
+   "team": "CLE",
    "week": 15,
    "injury_status": "DNP",
    "injury_note": "Did not practice \u00b7 Concussion",
    "first_seen": "2026-12-17T15:05:05+00:00"
   },
   {
-   "player_id": "00-0041099",
-   "player_name": "Barion Brown",
-   "team": "NO",
+   "player_id": "00-0039792",
+   "player_name": "Devontez Walker",
+   "team": "BAL",
    "week": 15,
    "injury_status": "DNP",
    "injury_note": "Did not practice \u00b7 Knee",
@@ -29,6 +65,15 @@
    "first_seen": "2026-12-17T15:05:05+00:00"
   },
   {
+   "player_id": "00-0041099",
+   "player_name": "Barion Brown",
+   "team": "NO",
+   "week": 15,
+   "injury_status": "DNP",
+   "injury_note": "Did not practice \u00b7 Knee",
+   "first_seen": "2026-12-17T15:05:05+00:00"
+  },
+  {
    "player_id": "00-0040727",
    "player_name": "Tre Harris",
    "team": "LAC",
@@ -38,48 +83,12 @@
    "first_seen": "2026-12-17T15:05:05+00:00"
   },
   {
-   "player_id": "00-0039792",
-   "player_name": "Devontez Walker",
-   "team": "BAL",
-   "week": 15,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Knee",
-   "first_seen": "2026-12-17T15:05:05+00:00"
-  },
-  {
-   "player_id": "00-0041037",
-   "player_name": "Denzel Boston",
-   "team": "CLE",
-   "week": 15,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Concussion",
-   "first_seen": "2026-12-17T15:05:05+00:00"
-  },
-  {
    "player_id": "00-0036309",
    "player_name": "Darnell Mooney",
    "team": "NYG",
    "week": 15,
    "injury_status": "DNP",
    "injury_note": "Did not practice \u00b7 Knee",
-   "first_seen": "2026-12-17T15:05:05+00:00"
-  },
-  {
-   "player_id": "00-0037801",
-   "player_name": "KaVontae Turpin",
-   "team": "DAL",
-   "week": 15,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Toe",
-   "first_seen": "2026-12-17T15:05:05+00:00"
-  },
-  {
-   "player_id": "00-0035021",
-   "player_name": "Ashton Dulin",
-   "team": "IND",
-   "week": 15,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Toe",
    "first_seen": "2026-12-17T15:05:05+00:00"
   },
   {
@@ -101,24 +110,6 @@
    "first_seen": "2026-12-17T15:05:05+00:00"
   },
   {
-   "player_id": "00-0040024",
-   "player_name": "Darius Cooper",
-   "team": "PHI",
-   "week": 15,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Knee",
-   "first_seen": "2026-12-16T18:57:02+00:00"
-  },
-  {
-   "player_id": "00-0033307",
-   "player_name": "Kendrick Bourne",
-   "team": "ARI",
-   "week": 15,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-12-16T03:44:15+00:00"
-  },
-  {
    "player_id": "00-0038559",
    "player_name": "Michael Wilson",
    "team": "ARI",
@@ -130,6 +121,15 @@
   {
    "player_id": "00-0038640",
    "player_name": "Jalen Brooks",
+   "team": "ARI",
+   "week": 15,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-12-16T03:44:15+00:00"
+  },
+  {
+   "player_id": "00-0033307",
+   "player_name": "Kendrick Bourne",
    "team": "ARI",
    "week": 15,
    "injury_status": "IR",
