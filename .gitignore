@@ -203,6 +203,11 @@ notebooks/data/
 backend/data/processed/*
 !backend/data/processed/.gitkeep
 
+# Same raw-pull cache, written at the repo root when the pipeline runs with the
+# root as cwd. Anchored with a leading "/" so it can't match frontend/public/data/,
+# which holds the site's tracked JSON files.
+/data/
+
 backend/models/*
 !backend/models/.gitkeep
 
