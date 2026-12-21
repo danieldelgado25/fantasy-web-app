@@ -120,6 +120,12 @@ Scored from the full prediction log, weeks 9-15 live (885 scored WR games): MAE 
   - Consensus ranks better in every live week. The model covers about half the distance from the last-3 average to consensus. Picking the pool by the model's top 48 instead gave the same answer (live 0.40 vs 0.49)
   - Not done yet: points accuracy. The archive keeps only ranks; FantasyPros' points projection (`r2p_pts`) is in `load_ff_rankings("week")`, which holds the current week only. Comparing points means saving that file each week before kickoff, like the prediction log
   - Not checked: whether FantasyPros or DynastyProcess terms allow showing their numbers on the public site. Keep the comparison internal until that's known
+  - Re-ran the opportunity experiments (Phase 5) on 2026 weeks 1-14, since the gap to consensus is the condition set for revisiting them. Ranking change vs the current model, 2023-2025 then 2026, +/- standard error:
+    - Expected production (`load_ff_opportunity`): +0.009 +/- 0.007, then +0.016 +/- 0.008. Ahead in all four seasons, the only group that is. Points MAE unchanged, targets ranking about 0.01 worse
+    - Teammates ruled out: +0.009 +/- 0.005, then -0.001 +/- 0.006. No longer a candidate
+    - Every other group stayed within noise or got worse in 2026
+  - So expected production is worth a proper test as a model change, but at about +0.01-0.02 it closes a small part of the 0.10 gap to consensus. A model change restarts the four-week gate window (Phase 5)
+  - The build needed a workaround: nflverse's 2026 FTN charting file has a UTC datetime the other seasons lack, so `load_ftn_charting` over several seasons fails. Loading one season at a time and dropping the time zone fixes it; `opportunity_build.py` itself is unchanged
 - [x] Check calibration at the extremes: 20+ point games averaged a 13.0 projection, and the 3-6 point range ran about 0.5 high. Test a fix on 2023-2025 first, since big games are mostly touchdown luck (see Phase 5)
   - Tested 2026-12-21 (script kept outside the repo): train on seasons before S, project S, for 2023-2026. Each fix was fit only on the previous season's held-out projections
   - The model is already calibrated. Fitting actual points to projected points on the previous season gave slopes of 0.93-1.02 and intercepts near 0, so there is nothing to correct
