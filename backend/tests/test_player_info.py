@@ -1,6 +1,6 @@
 import polars as pl
 
-from wr_predictor.player_info import add_injury_status, add_player_info, defense_vs_wr, game_context
+from wr_predictor.player_info import add_injury_status, add_player_info, defense_vs_wr, game_context, zero_out_projections
 from wr_predictor.stats import NEUTRAL_TOTAL_LINE
 
 """
@@ -134,3 +134,39 @@ def test_add_injury_status_picks_worst_status_for_the_projected_week() -> None:
     notes = dict(zip(result["player_id"], result["injury_note"]))
     assert notes["DNPQ"] == "Questionable · Did not practice · Hamstring"
     assert notes["LIM"] is None
+
+
+def test_zero_out_projections_zeroes_only_out_players_for_the_projected_week() -> None:
+    """Out for the projected game: every pred_ column becomes 0, the row stays, and
+    rank and baselines are untouched. Doubtful and last week's Out keep projections."""
+    ranked = pl.DataFrame(
+        {
+            "player_id": ["OUT", "DOUBT", "OLD", "NONE"],
+            "season": [2026] * 4,
+            "week": [9] * 4,
+            "rank": [1, 2, 3, 4],
+            "pred_ppr_points": [18.0, 12.0, 10.0, 8.0],
+            "pred_targets": [9.0, 6.0, 5.0, 4.0],
+            "ppr_points_rolling_3": [17.0, 11.0, 9.0, 7.0],
+        }
+    )
+    injuries = pl.DataFrame(
+        {
+            "gsis_id": ["OUT", "DOUBT", "OLD"],
+            "season": [2026] * 3,
+            # OLD was Out last week, which must not carry over to week 9.
+            "week": [9, 9, 8],
+            "report_status": ["Out", "Doubtful", "Out"],
+            # String columns, as in real reports (an all-None column would be untyped).
+            "practice_status": ["Did Not Participate In Practice", "Limited Participation in Practice", "Did Not Participate In Practice"],
+            "report_primary_injury": ["Knee", "Ankle", "Knee"],
+            "practice_primary_injury": ["Knee", "Ankle", "Knee"],
+        }
+    )
+
+    result = zero_out_projections(ranked, injuries).sort("rank")
+
+    assert result["player_id"].to_list() == ["OUT", "DOUBT", "OLD", "NONE"]
+    assert result["pred_ppr_points"].to_list() == [0.0, 12.0, 10.0, 8.0]
+    assert result["pred_targets"].to_list() == [0.0, 6.0, 5.0, 4.0]
+    assert result["ppr_points_rolling_3"].to_list() == [17.0, 11.0, 9.0, 7.0]
