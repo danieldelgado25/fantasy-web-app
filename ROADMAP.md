@@ -110,6 +110,16 @@ Scored from the full prediction log, weeks 9-15 live (885 scored WR games): MAE 
   - Timing: the refresh runs at 08:17 and 14:17 UTC, so the runs on the morning of each game day come after the final report (Friday for Sunday games). Game-day changes such as inactives, about 90 minutes before kickoff, are missed. Not yet checked: how soon nflverse publishes the final report
 - [x] Score and publish the full log, not only the top 20 by season points (about 1 in 8 logged projections). Keep the top-20 gate as is; this adds a wider view next to it. `score_full_log` in `predictions.py`, shown as one line under each accuracy table. Weeks 9-14 live: MAE 4.77 vs 5.02, ahead in 5 of 6 weeks
 - [ ] Benchmark against a free consensus projection, saved before kickoff like this model's own. The source must allow automated use (Sleeper's terms don't). This decides whether the public site is worth growing; if it loses, the site's value is its open, frozen, self-scored log
+  - First result (2026-12-21, script kept outside the repo): ranking only, against FantasyPros' weekly PPR WR consensus (ECR) from nflverse's archive (`load_ff_rankings("all")`, scraped each Friday). Each week used the last scrape before that Sunday and only players whose game came after it, so neither side saw the result. Pool: the consensus top 48 who played
+
+    | Weeks | Ranking: model | Ranking: last 3 | Ranking: consensus | Top-24 hits: model / consensus | Weeks model ranked better |
+    |---|---|---|---|---|---|
+    | 9-14 live | 0.37 | 0.28 | 0.48 | 15.3 / 16.2 | 0 of 6 |
+    | 2-8 replay | 0.35 | 0.27 | 0.41 | 15.4 / 15.6 | 1 of 7 |
+
+  - Consensus ranks better in every live week. The model covers about half the distance from the last-3 average to consensus. Picking the pool by the model's top 48 instead gave the same answer (live 0.40 vs 0.49)
+  - Not done yet: points accuracy. The archive keeps only ranks; FantasyPros' points projection (`r2p_pts`) is in `load_ff_rankings("week")`, which holds the current week only. Comparing points means saving that file each week before kickoff, like the prediction log
+  - Not checked: whether FantasyPros or DynastyProcess terms allow showing their numbers on the public site. Keep the comparison internal until that's known
 - [x] Check calibration at the extremes: 20+ point games averaged a 13.0 projection, and the 3-6 point range ran about 0.5 high. Test a fix on 2023-2025 first, since big games are mostly touchdown luck (see Phase 5)
   - Tested 2026-12-21 (script kept outside the repo): train on seasons before S, project S, for 2023-2026. Each fix was fit only on the previous season's held-out projections
   - The model is already calibrated. Fitting actual points to projected points on the previous season gave slopes of 0.93-1.02 and intercepts near 0, so there is nothing to correct
