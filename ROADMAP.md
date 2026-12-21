@@ -105,7 +105,7 @@ Scored from the full prediction log, weeks 9-15 live (885 scored WR games): MAE 
     | Doubtful | 2, 3 | 0 of 5 | none played |
 
   - Questionable: when they play, the projection is about right, so the miss is only whether they play. Scaling by 0.7-0.8 lowered MAE on these rows by about 0.45 in both periods (5.82 to 5.36 live, 5.45 to 5.02 replay), but that turns a "points if active" number into an expected value, which reads oddly next to everyone else's. Leaning: keep the projection, keep the flag
-  - Doubtful: none of 5 played. Zeroing Doubtful like Out looks right, but 5 is too few to be sure and Doubtful was left out of the Out change on purpose. Needs a decision
+  - Doubtful: none of 5 played. Decided 2026-12-21: zeroed like Out (`ZEROED_STATUSES` in `player_info.py`). Revisit if a Doubtful WR plays and scores
   - Did not practice: too few rows (26) to act on. Flag only
   - Timing: the refresh runs at 08:17 and 14:17 UTC, so the runs on the morning of each game day come after the final report (Friday for Sunday games). Game-day changes such as inactives, about 90 minutes before kickoff, are missed. Not yet checked: how soon nflverse publishes the final report
 - [x] Score and publish the full log, not only the top 20 by season points (about 1 in 8 logged projections). Keep the top-20 gate as is; this adds a wider view next to it. `score_full_log` in `predictions.py`, shown as one line under each accuracy table. Weeks 9-14 live: MAE 4.77 vs 5.02, ahead in 5 of 6 weeks

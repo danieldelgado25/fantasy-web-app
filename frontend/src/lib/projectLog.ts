@@ -20,6 +20,13 @@ export const REPOSITORY_URL = "https://github.com/danieldelgado25/fantasy-web-ap
  */
 export const PROJECT_LOG: ProjectLogEntry[] = [
   {
+    date: "2026-12-21",
+    title: "Projected 0 points for receivers listed Out or Doubtful",
+    why: "Injury status was display only, so a receiver ruled out kept a full projection.",
+    result:
+      "Receivers listed Out or Doubtful for the game are now projected 0 and stay visible with their status. In weeks 9-15, 10 of the 16 top-24 projections that went to receivers who didn't play were for players listed Out; none of the 70 receivers listed Out or Doubtful played. Questionable receivers keep their projection: 66-79% played, and they matched it when they did.",
+  },
+  {
     date: "2026-11-13",
     title: "Added game tiers and a reliability grade",
     why: "A season average hides how often a receiver actually delivers, and that's what decides whether to start him.",
