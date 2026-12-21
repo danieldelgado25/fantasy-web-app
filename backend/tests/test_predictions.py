@@ -45,6 +45,36 @@ def test_add_rank_orders_best_first_and_puts_players_without_points_last() -> No
     assert result["rank"].to_list() == [2, 1, 3]
 
 
+def test_changed_after_kickoff_flags_only_games_that_had_started() -> None:
+    old = pl.DataFrame({"season": [2026] * 3, "week": [9] * 3, "player_id": ["A", "B", "C"], "team": ["SEA", "SF", "SEA"], "pred": [1.0, 2.0, 3.0]})
+    # A and B edited, C removed, D added. SEA kicked off at 13:00; SF plays at 20:20.
+    new = pl.DataFrame({"season": [2026] * 3, "week": [9] * 3, "player_id": ["A", "B", "D"], "team": ["SEA", "SF", "SEA"], "pred": [9.0, 9.0, 4.0]})
+    schedule = pl.DataFrame(
+        {"season": [2026, 2026], "week": [9, 9], "team": ["SEA", "SF"], "gameday": ["2026-11-08"] * 2, "gametime": ["13:00", "20:20"]}
+    )
+
+    result = predictions.changed_after_kickoff(old, new, schedule, datetime(2026, 11, 8, 13, 30))
+
+    # B's game hadn't started, so editing it is allowed; every SEA change is not.
+    assert result["player_id"].to_list() == ["A", "C", "D"]
+
+
+def test_changed_after_kickoff_is_empty_when_nothing_changed() -> None:
+    log = pl.DataFrame({"season": [2026], "week": [9], "player_id": ["A"], "team": ["SEA"], "pred": [None]})
+    schedule = pl.DataFrame({"season": [2026], "week": [9], "team": ["SEA"], "gameday": ["2026-11-08"], "gametime": ["13:00"]})
+
+    # A null value must still count as unchanged.
+    assert predictions.changed_after_kickoff(log, log, schedule, datetime(2026, 11, 9)).is_empty()
+
+
+def test_live_weeks_only_skips_the_partly_logged_first_week() -> None:
+    log = pl.DataFrame({"week": [8, 9, 10]})
+
+    # 2026 logging began partway through week 8; other seasons count from week 1.
+    assert predictions.live_weeks_only(log, 2026)["week"].to_list() == [9, 10]
+    assert predictions.live_weeks_only(log, 2027)["week"].to_list() == [8, 9, 10]
+
+
 def test_not_yet_kicked_off_uses_time_and_keeps_unknown_times() -> None:
     frame = pl.DataFrame(
         {
@@ -121,6 +151,18 @@ def test_add_rank_breaks_ties_the_same_way_regardless_of_input_order() -> None:
     assert first.sort("player_id")["rank"].to_list() == second.sort("player_id")["rank"].to_list()
 
 
+def test_summarize_accuracy_keeps_finished_weeks_and_replaces_undefined_values() -> None:
+    finished = _score(1, baseline_correlation=float("nan"))
+    unfinished = _score(2)
+
+    summary = predictions.summarize_accuracy([finished, unfinished], {"passed": False, "reason": "too few"}, completed_weeks=[1])
+
+    assert [week["week"] for week in summary["weeks"]] == [1]
+    # A NaN would make the JSON file unreadable in the browser.
+    assert summary["weeks"][0]["baseline_rank_correlation"] is None
+    assert summary["reason"] == "too few"
+
+
 def test_build_review_shows_differences_and_keeps_players_who_did_not_play() -> None:
     log = pl.DataFrame(
         {
@@ -172,3 +214,51 @@ def test_score_predictions_scores_top_players_only_and_counts_who_played(monkeyp
     assert score["ppr_points_baseline_mae"] == 4.0
     assert score["rank_correlation"] == 1.0
     assert score["baseline_rank_correlation"] is not None
+
+
+def test_build_player_history_prefers_live_flags_replay_and_keeps_missed_games() -> None:
+    def log(weeks: list[int], points: list[float]) -> pl.DataFrame:
+        return pl.DataFrame({"season": [2026] * len(weeks), "week": weeks, "player_id": ["A"] * len(weeks), "pred_ppr_points": points})
+
+    live = log([8, 9], [20.0, 15.0])
+    # Replay covers weeks 7-8 and a week 10 that hasn't finished.
+    replay = log([7, 8, 10], [10.0, 99.0, 5.0])
+    actuals = pl.DataFrame({"season": [2026, 2026], "week": [7, 8], "player_id": ["A", "A"], "ppr_points": [12.5, 18.0]})
+
+    history = predictions.build_player_history(live, replay, actuals, [7, 8, 9], ["A", "Z"])
+
+    # Week 8 uses live, not the replay's 99; week 9 has no actual because A didn't play; week 10 isn't finished.
+    assert history == {
+        "A": [
+            {"week": 7, "projected": 10.0, "actual": 12.5, "diff": 2.5, "tier": "Solid", "replay": True},
+            {"week": 8, "projected": 20.0, "actual": 18.0, "diff": -2.0, "tier": "Strong", "replay": False},
+            {"week": 9, "projected": 15.0, "actual": None, "diff": None, "tier": None, "replay": False},
+        ]
+    }
+
+
+def test_game_tier_uses_each_floor_inclusively_and_skips_missed_games() -> None:
+    points = pl.DataFrame({"p": [None, 0.0, 4.99, 5.0, 10.0, 15.0, 20.0, 30.0, 45.0]})
+
+    tiers = points.select(predictions.game_tier(pl.col("p")).alias("tier"))["tier"].to_list()
+
+    assert tiers == [None, "Dud", "Dud", "Low", "Solid", "Strong", "Boom", "NUCLEAR", "NUCLEAR"]
+
+
+def test_reliability_summary_grades_top_players_and_flags_volume_held_duds(monkeypatch) -> None:
+    monkeypatch.setattr(predictions, "RELEVANT_WRS", 1)
+    games = pl.DataFrame(
+        {
+            # A: 3 of 4 at 10+ (75%, a B), one dud on 9 targets, above A's 7.5 average.
+            # B: 4 games, but ranks below A, so off the radar. C: too few games to grade.
+            "player_id": ["A"] * 4 + ["B"] * 4 + ["C"] * 3,
+            "fantasy_points_ppr": [12.0, 25.0, 15.0, 2.0] + [10.0] * 4 + [30.0] * 3,
+            "targets": [6, 8, 7, 9] + [5] * 4 + [10] * 3,
+        }
+    )
+
+    summary = predictions.reliability_summary(games)
+
+    assert summary["A"] == {"grade": "B", "games": 4, "games_10_plus": 3, "dud_rate": 0.25, "boom_rate": 0.25, "volume_held_duds": 1}
+    assert summary["B"]["grade"] == "Off the radar"
+    assert summary["C"]["grade"] is None

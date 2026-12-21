@@ -4,7 +4,7 @@ Design notes for decisions made and features intentionally deferred, so context 
 
 ## Phases to deployment
 
-Check items off as they land. Deployment waits on Phase 5, because proving the predictions comes before publishing them.
+Check items off as they land. The site is mainly for recruiters and interviewers, so launch doesn't wait on Phase 5: the public project log and accuracy section show how the model is being evaluated while it runs.
 
 ### Phase 1: Deployment readiness (done)
 - [x] Fix the API start command, stale seasons and projection errors
@@ -20,14 +20,14 @@ Check items off as they land. Deployment waits on Phase 5, because proving the p
 ### Phase 3: Start live logging (deadline: before the Nov 5 kickoff)
 - [x] Push `deploy-readiness`
 - [x] Merge it to `main`
-- [ ] Run the refresh workflow by hand from the GitHub Actions tab, or wait for the 10:00 UTC run
-- [ ] Confirm its commit updated `backend/predictions/2026.csv` and `projections.json`
-- [ ] Confirm the next scheduled daily run works
+- [x] Run the daily job for the first time (the Nov 3 scheduled run never fired, so it was started by hand)
+- [x] Confirm its commit updated `backend/predictions/2026.csv` and `projections.json`
+- [x] Confirm the next scheduled daily run works (runs land daily, but GitHub often starts them hours late)
 
 Done when: week 9 predictions are on GitHub before kickoff and the daily job runs unattended.
 
 ### Phase 4: CI
-- [x] Run backend tests, the frontend type check and the build on every push
+- [x] Run backend tests, lint, the frontend type check and the build on every push
 - [x] Push a deliberately failing branch to prove CI catches it
 - [x] Decide how to enforce CI: not yet, revisited in Phase 6
 - [x] Write down what to do when CI or the daily job fails (see "When something fails")
@@ -58,44 +58,63 @@ Findings so far, walking forward through 2023-2025 (54 weeks) for each week's to
 - Season form and opponent defense added almost nothing, and gradient boosting did no better than Ridge.
 - With next-game context, the replay of weeks 4-7 passes: ranking 0.24 vs a baseline of 0.15, MAE 6.92 vs 8.43. Live weeks are what count.
 - Past-error features didn't help. Using errors from predictions made before each game, and training on identical rows, ranking changed by -0.007 to +0.003 (within noise) and points MAE got worse by 0.035-0.045 over 2023-2025. Targets and catches were effectively unchanged, and 2026 showed the same pattern. Weekly retraining already learns from each result. Revisit with more data, or if the live review shows a player's misses persisting.
+- Scaling the inputs didn't help (2026-11-03). StandardScaler with alpha 1, alpha tuned by leave-one-season-out CV (316 every season) or RidgeCV each week all stayed within noise of the unscaled model: at best ranking +0.005 +/- 0.006 and MAE -0.010 +/- 0.009 over 2023-2025, then -0.004 and +0.010 on 2026. Script: `experiments/scaling_compare.py` on `model-experiments`.
 - Stronger regularization, ElasticNet, random forest, boosted trees and a Ridge-plus-boosted blend all stayed within noise of Ridge (over 2023-2025, ranking at most +0.008 and MAE at most 0.015 better). Random forest was slightly ahead in both 2023-2025 and 2026, but by much less than the noise, so it isn't worth the added complexity yet.
 - The model ranks volume better than scoring: in the replay of weeks 2-7, catches 0.38, targets 0.34, points 0.32, yards 0.26, touchdowns 0.18. Better opportunity data was the next thing to test.
 - Touchdowns drive the biggest misses. In that replay, a player's points miss averaged -3.1 with no touchdown, +6.9 with one and +15.7 with two, while weekly target and catch totals stayed close to actual.
 - Opportunity data from nflverse didn't clear the noise. On identical rows (2023-2025 ranking change, then 2026): expected production +0.010 and +0.014; teammates ruled out +0.010 and +0.001; red-zone, end-zone and deep targets +0.008 and +0.004; snap share +0.006 and -0.034. Ball quality, separation, drops and broken tackles, unused box-score columns, team pass volume and own injury status showed nothing reliable either. Using every group together made 2026 points error worse.
-- Keep under consideration: expected production (`load_ff_opportunity`), the only group ahead on ranking in all four seasons, and teammates ruled out (`load_injuries`), the strongest 2023-2025 result. Test the two together after the first live verdict. Route participation can't be used because `load_participation` stops at 2025.
-
-## When something fails
-
-- **CI fails:** open the run from the commit's red X. For the backend, run `python -m pytest` from `backend/`. For the frontend, run `bunx tsc --noEmit` and `bun run build` from `frontend/`. Fix it on the branch and don't merge until it's green.
-- **The daily job fails:** the site keeps its last good data, so nothing is urgent. Read the failed step in the Actions tab. Late or unavailable nflverse data usually clears by itself, so rerun it by hand or wait for the next day's run.
-- **"No projectable players":** expected between seasons, when there are no upcoming games. Otherwise, check whether roster or schedule data changed.
-- **The daily job stops running:** GitHub can pause scheduled workflows after 60 days without repo activity. Re-enable it from the Actions tab each September.
-- **Bad data got published:** revert the job's commit. Don't edit the log by hand, because its git history is what proves predictions came before kickoff.
+- Keep under consideration: expected production (`load_ff_opportunity`), the only group ahead on ranking in all four seasons, and teammates ruled out (`load_injuries`), the strongest 2023-2025 result. Tested together, they stayed within noise: ranking +0.012 over 2023-2025 and +0.009 in 2026, with points MAE 0.011 better and then 0.024 worse. Revisit if the live verdict fails. Scripts are on the `model-experiments` branch. Route participation can't be used because `load_participation` stops at 2025.
+- Touchdown-specific models didn't hold up. Poisson regression, 16-game history, expected touchdowns and red-zone targets raised touchdown ranking by up to +0.035 over 2023-2025, but the best combinations did worse on 2026 (-0.027 to -0.076). Points ranking moved at most +0.009 and then -0.008, so none were added. Scripts are on the `model-experiments` branch.
 
 ### Phase 6: Deployment preparation
 - [ ] Decide whether to enforce CI. GitHub's required checks would also reject the daily job's direct commits to `main`, so it would need a bypass or a separate data branch
-- [ ] Set the Vercel root directory to `frontend` and create a preview deploy
-- [ ] Confirm the daily job's commit triggers a Vercel rebuild
-- [ ] Test the preview on desktop and phone
-- [ ] Add a short note to the site saying what the numbers are and when they were updated
-- [ ] Remove the deprecated files flagged for manual removal
+- [x] Connect the GitHub repo in Vercel with root directory `frontend`, and set the production branch to something other than `main` so pushes stay previews until launch
+- [x] Fix the critical TanStack Start flaw Vercel blocked, scan git history for secrets and update flagged build tools
+- [x] Add a public project log of adjustments and re-evaluations
+- [ ] Add a project log entry whenever the model, its evaluation or the site changes in a way worth explaining
+- [x] Confirm the daily job's commit triggers a Vercel rebuild
+- [x] Test the preview on desktop and phone
+- [x] Add a short note to the site saying what the numbers are and when they were updated
+- [x] Show accuracy on the site, with live results and replays kept separate
+- [x] Remove the deprecated files flagged for manual removal
 
 Done when: a preview URL shows current data without any manual steps.
 
 ### Phase 7: Public launch
-- [ ] Promote to the production URL
+- [x] Make a first production deployment, by updating the `production` branch to `main`
+- [x] Point Vercel's production branch back to `main`, so each daily job commit publishes fresh data automatically, then flag the `production` branch for removal
+- [x] Confirm the production URL opens without a login: https://wr-projections.vercel.app
 - [ ] Share the link and confirm it works without cloning anything
-- [ ] Watch the first week of unattended refreshes
+- [x] Watch the first week of unattended refreshes (Nov 6-12: one data commit each day)
 
 Done when: anyone can open the link and see this week's projections.
 
 ### After launch
 Roster-based pivots, more positions and the player news monitor, all described below.
 
+### Player prediction tracker
+- [x] Publish each player's weekly projected vs actual points (`frontend/public/data/player_history.json`, written by `evaluate.py`). Live predictions win over a replay of the same week; replay weeks (2-8 in 2026) are flagged
+- [x] Show it under the selected player's projection, collapsed by default, with a Replay tag
+- [ ] Widen it from players in `projections.json` to every logged player. Kept small for now (about 85 KB vs an estimated 200 KB)
+- [x] Add a reliability grade per player (dud and boom rates, e.g. "B (7 of 9 games at 10+)"), with cutoffs set from 2023-2025
+  - Tiers by PPR: Dud under 5, Low 5-10, Solid 10-15, Strong 15-20, Boom 20-30, NUCLEAR 30+
+  - Grade is the share of games at 10+: A 83%+, B 69%+, C 59%+, D 50%+, else F (2023-2025 percentiles of each season's top 36 WRs by points per game, 8+ games)
+  - Only this season's top 36 are graded; others show "Off the radar", and under 4 games gets no grade
+
+Done when: picking any player shows their weekly history, and the daily job updates it on its own.
+
+## When something fails
+
+- **CI fails:** open the run from the commit's red X. For the backend, run `python -m pytest` from `backend/`. For the frontend, run `bun run lint`, `bunx tsc --noEmit` and `bun run build` from `frontend/`. Fix it on the branch and don't merge until it's green.
+- **The daily job fails:** the site keeps its last good data, so nothing is urgent. Read the failed step in the Actions tab. Late or unavailable nflverse data usually clears by itself, so rerun it by hand or wait for the next day's run.
+- **"No projectable players":** expected between seasons, when there are no upcoming games. Otherwise, check whether roster or schedule data changed.
+- **The daily job stops running:** GitHub can pause scheduled workflows after 60 days without repo activity. Re-enable it from the Actions tab each September.
+- **Bad data got published:** revert the job's commit. Don't edit the log by hand, because its git history is what proves predictions came before kickoff.
+
 ## Deployment architecture
 
 - **Frontend (React):** deploy to Vercel. Zero-config GitHub deploys, preview URLs per PR — a strong fit for a static/SSR React app.
-- **No always-on backend:** a scheduled GitHub Action runs `train.py` and `evaluate.py`, then commits `frontend/public/data/projections.json` and the prediction log. That push rebuilds the site. It's free on a public repo, nothing sleeps, and git history proves when each prediction was made. Reasoning over a hosted API: projections are precomputed anyway, so a server would only add cold starts and another host to maintain. If a feature ever needs per-request logic, the deprecated Flask API in `backend/api/` is the starting point.
+- **No always-on backend:** a scheduled GitHub Action runs `train.py` and `evaluate.py`, then commits `frontend/public/data/projections.json` and the prediction log. That push rebuilds the site. It's free on a public repo, nothing sleeps, and git history proves when each prediction was made. Reasoning over a hosted API: projections are precomputed anyway, so a server would only add cold starts and another host to maintain. The old Flask API was removed on 2026-11-03; if a feature ever needs per-request logic, it's in the git history before that date.
 
 ## Passing bar for the model
 
@@ -129,3 +148,7 @@ Not buildable yet — noted here so the design isn't lost before it's picked up.
 - **Applying it to projections — key design decision:** do *not* fold news sentiment into the trained model's features. The model's value is being a reproducible, leakage-free, stat-based forecast (see main [README.md](README.md)); mixing in sparse, hard-to-backtest LLM judgments would compromise that and make the model much harder to evaluate. Instead, apply news-driven adjustments as a **separate, clearly-labeled overlay** on top of the base projection (e.g. "base: 14.2 pts — flagged: questionable, hamstring, reported 9/2") rather than blending it into one number. Keeps the base model's integrity intact and the adjustment explainable.
 
 This is its own project phase (ingestion + LLM classification + adjustment layer + UI surfacing), to be designed properly once the web app MVP and weekly rankings exist.
+
+**Where it stands (2026-11-05):** the Injuries tab is a first step. It lists every WR on nflverse's official injury report or a reserve list, refreshed by the twice-daily job, and records when each status was first seen, since nflverse has no time stamps. Two limits remain:
+- **Not real time:** news appears only after the next run, up to about 18 hours later. Real time needs a source that publishes as news breaks, checked every 15-30 minutes by a frequent schedule or an always-on service. Check the source's terms of use first: Sleeper was ruled out because its terms bar third-party automated access.
+- **Reserve lists aren't named:** nflverse rosters mark a reserve list (`RES`) without saying whether it is IR, PUP or another list, so the tab shows all of them as IR with a note. A source that names the list would fix this.

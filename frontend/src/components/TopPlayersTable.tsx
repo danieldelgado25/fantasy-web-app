@@ -6,6 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { InjuryIcon } from "@/components/InjuryIcon";
 import type { PlayerProjection } from "@/lib/api";
 
 interface TopPlayersTableProps {
@@ -44,13 +45,19 @@ export function TopPlayersTable({ players, selectedPlayerId, onSelect }: TopPlay
                 onClick={() => onSelect(player)}
               >
                 {player.player_name}
-              </button>
-              <span className="text-muted-foreground ml-2 text-xs">{player.team}</span>
+              </button>{" "}
+              <InjuryIcon status={player.injury_status} note={player.injury_note} />
+              <span className="text-muted-foreground ml-2 inline-flex items-center gap-1 align-middle text-xs">
+                {player.team_logo_url && (
+                  <img src={player.team_logo_url} alt="" className="h-4 w-4" />
+                )}
+                {player.team}
+              </span>
             </TableCell>
             <TableCell className="text-muted-foreground">
               Wk {player.week} vs {player.opponent_team}
             </TableCell>
-            <TableCell className="text-right font-semibold">
+            <TableCell className="text-right font-semibold text-primary">
               {player.pred_ppr_points.toFixed(1)}
             </TableCell>
           </TableRow>

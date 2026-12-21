@@ -1,0 +1,134 @@
+{
+ "generated_at": "2026-12-21T17:55:21+00:00",
+ "season": 2026,
+ "top_n": 20,
+ "live": {
+  "weeks": [
+   {
+    "week": 9,
+    "predicted": 20,
+    "played": 18,
+    "mae": 7.36,
+    "baseline_mae": 8.31,
+    "rank_correlation": 0.45,
+    "baseline_rank_correlation": 0.11
+   },
+   {
+    "week": 10,
+    "predicted": 20,
+    "played": 18,
+    "mae": 8.88,
+    "baseline_mae": 9.83,
+    "rank_correlation": 0.39,
+    "baseline_rank_correlation": 0.29
+   },
+   {
+    "week": 11,
+    "predicted": 20,
+    "played": 20,
+    "mae": 5.99,
+    "baseline_mae": 7.51,
+    "rank_correlation": 0.26,
+    "baseline_rank_correlation": 0.08
+   },
+   {
+    "week": 12,
+    "predicted": 20,
+    "played": 18,
+    "mae": 4.88,
+    "baseline_mae": 5.99,
+    "rank_correlation": 0.17,
+    "baseline_rank_correlation": -0.06
+   },
+   {
+    "week": 13,
+    "predicted": 20,
+    "played": 18,
+    "mae": 9.69,
+    "baseline_mae": 11.01,
+    "rank_correlation": 0.32,
+    "baseline_rank_correlation": 0.18
+   },
+   {
+    "week": 14,
+    "predicted": 20,
+    "played": 19,
+    "mae": 7.4,
+    "baseline_mae": 6.94,
+    "rank_correlation": 0.49,
+    "baseline_rank_correlation": 0.36
+   }
+  ],
+  "passed": true,
+  "reason": null
+ },
+ "replay": {
+  "weeks": [
+   {
+    "week": 2,
+    "predicted": 20,
+    "played": 18,
+    "mae": 6.78,
+    "baseline_mae": 8.66,
+    "rank_correlation": 0.56,
+    "baseline_rank_correlation": 0.42
+   },
+   {
+    "week": 3,
+    "predicted": 20,
+    "played": 20,
+    "mae": 6.42,
+    "baseline_mae": 7.95,
+    "rank_correlation": 0.42,
+    "baseline_rank_correlation": 0.27
+   },
+   {
+    "week": 4,
+    "predicted": 20,
+    "played": 17,
+    "mae": 7.29,
+    "baseline_mae": 9.73,
+    "rank_correlation": 0.15,
+    "baseline_rank_correlation": 0.1
+   },
+   {
+    "week": 5,
+    "predicted": 20,
+    "played": 19,
+    "mae": 8.71,
+    "baseline_mae": 9.59,
+    "rank_correlation": -0.21,
+    "baseline_rank_correlation": -0.21
+   },
+   {
+    "week": 6,
+    "predicted": 20,
+    "played": 19,
+    "mae": 5.06,
+    "baseline_mae": 6.94,
+    "rank_correlation": 0.52,
+    "baseline_rank_correlation": 0.58
+   },
+   {
+    "week": 7,
+    "predicted": 20,
+    "played": 18,
+    "mae": 6.63,
+    "baseline_mae": 7.55,
+    "rank_correlation": 0.5,
+    "baseline_rank_correlation": 0.14
+   },
+   {
+    "week": 8,
+    "predicted": 20,
+    "played": 18,
+    "mae": 8.84,
+    "baseline_mae": 8.88,
+    "rank_correlation": 0.09,
+    "baseline_rank_correlation": -0.02
+   }
+  ],
+  "passed": true,
+  "reason": null
+ }
+}
