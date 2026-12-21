@@ -80,12 +80,27 @@ export interface AccuracyWeek {
   baseline_rank_correlation: number | null;
 }
 
+/** Points accuracy over every logged receiver who played, not only the top players. */
+export interface FullLogScore {
+  /** Predictions in finished weeks, including players who didn't play. */
+  logged: number;
+  /** Of those, the ones with a result, which are the ones scored. */
+  played: number;
+  /** The fields below are absent until at least 2 games are scored. */
+  weeks?: number;
+  weeks_beating_baseline?: number;
+  mae?: number | null;
+  baseline_mae?: number | null;
+}
+
 /** A set of scored weeks and whether they meet the passing bar. */
 export interface AccuracyResults {
   weeks: AccuracyWeek[];
   passed: boolean;
   /** Why the bar couldn't be checked yet, when that applies. */
   reason: string | null;
+  /** Every logged receiver. Absent in files written before it was added. */
+  full_log?: FullLogScore;
 }
 
 /** The accuracy file the daily job publishes. */
