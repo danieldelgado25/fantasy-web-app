@@ -40,7 +40,7 @@ Done when: every push is checked and failures are visible. For now, merge only a
 - [x] Replace the fixed 0.30 ranking bar with beating the baseline's ranking
 - [x] Add next-game context back, with training and serving using the same game
 - [x] Test past-error features and other model types: nothing beat the current model, so it stays unchanged for the live weeks
-- [ ] Pass the bar on four finished live weeks: 20 of 20 predictions, and better than the baseline on both MAE and ranking
+- [x] Pass the bar on four finished live weeks: 20 of 20 predictions, and better than the baseline on both MAE and ranking. Passed on weeks 11-14: MAE 6.97 vs 7.84, ranking 0.31 vs 0.14
 
 Done when: `backend/predictions/2026_report.json` shows the live gate passed. A model change restarts the four-week window, so week 15 is the last week a new window can start this season.
 
@@ -90,7 +90,18 @@ Done when: a preview URL shows current data without any manual steps.
 Done when: anyone can open the link and see this week's projections.
 
 ### After launch
-Roster-based pivots, more positions and the player news monitor, all described below.
+Roster-based pivots and the player news monitor, described below. Next steps from the 2026 season review, including more positions, are in the next section.
+
+### Next steps from the 2026 season review (2026-12-21)
+Scored from the full prediction log, weeks 9-15 live (885 scored WR games): MAE 4.83 vs 5.08 for the baseline, R² 0.34 vs 0.21, better in 6 of 7 weeks. The edge over the baseline (about 5%) hasn't grown since September. In order:
+- [x] Zero projections for WRs listed Out for the projected game. Before this, 16 of 168 top-24 projections in weeks 9-15 went to WRs with no stat line, and 10 of them were listed Out. Applied to the logged weeks, it would have cut those 16 to 6, with no wrongly zeroed player
+- [ ] Decide how to handle Questionable WRs, 4 of the remaining 6: keep the projection and flag it, or discount it. Test against the log before changing anything
+- [ ] Score and publish the full log, not only the top 20 by season points (about 1 in 8 logged projections). Keep the top-20 gate as is; this adds a wider view next to it
+- [ ] Benchmark against a free consensus projection, saved before kickoff like this model's own. The source must allow automated use (Sleeper's terms don't). This decides whether the public site is worth growing; if it loses, the site's value is its open, frozen, self-scored log
+- [ ] Check calibration at the extremes: 20+ point games averaged a 13.0 projection, and the 3-6 point range ran about 0.5 high. Test a fix on 2023-2025 first, since big games are mostly touchdown luck (see Phase 5)
+- [ ] Add TE, then RB, on the same pipeline. `stats.py` already combines stat groups by position; each needs its own baseline and gate
+
+Not a next step: teammate-absence features. The review suggested them, but they were already tested and stayed within noise (Phase 5 findings). Revisit only if the consensus benchmark shows a gap they could close.
 
 ### Player prediction tracker
 - [x] Publish each player's weekly projected vs actual points (`frontend/public/data/player_history.json`, written by `evaluate.py`). Live predictions win over a replay of the same week; replay weeks (2-8 in 2026) are flagged
