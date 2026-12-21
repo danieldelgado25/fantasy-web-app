@@ -27,6 +27,7 @@ from wr_predictor.predictions import (
     build_review,
     check_gate,
     live_weeks_only,
+    score_full_log,
     score_predictions,
     season_points,
     summarize_accuracy,
@@ -145,8 +146,11 @@ def main() -> None:
             scores = score_predictions(log, actuals)
             gate = check_gate(scores, completed_weeks)
             print_scores(f"{label} predictions ({path})", scores, gate)
-            report[label] = {"scores": scores, "gate": gate}
-            accuracy[label] = summarize_accuracy(scores, gate, completed_weeks)
+            # Every logged player, next to the top-player scores the gate uses.
+            full_log = score_full_log(log, actuals, completed_weeks)
+            print(f"  Full log: {full_log}")
+            report[label] = {"scores": scores, "gate": gate, "full_log": full_log}
+            accuracy[label] = {**summarize_accuracy(scores, gate, completed_weeks), "full_log": full_log}
 
     os.makedirs(PREDICTIONS_DIR, exist_ok=True)
     with open(os.path.join(PREDICTIONS_DIR, f"{season}_report.json"), "w", encoding="utf-8") as report_file:
