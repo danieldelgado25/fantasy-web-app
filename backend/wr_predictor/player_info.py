@@ -129,6 +129,30 @@ def add_injury_status(rows: pl.DataFrame, injuries: pl.DataFrame) -> pl.DataFram
     return rows.join(injury_report_statuses(injuries), on=["player_id", "season", "week"], how="left")
 
 
+def zero_out_projections(ranked: pl.DataFrame, injuries: pl.DataFrame) -> pl.DataFrame:
+    """
+    Set every pred_<stat> to 0 for players listed Out for the game being projected.
+    They keep their row, so the site still shows them with their status and the
+    prediction log records the 0. Rank is untouched: it comes from season points.
+    Only Out, the report's one definitive status, is zeroed; Doubtful and
+    Questionable keep their projection. Matched on the projected season and week,
+    as add_injury_status is, so an old report never carries over.
+    """
+    keys = ["player_id", "season", "week"]
+    out_games = (
+        injury_report_statuses(injuries)
+        .filter(pl.col("injury_status") == "Out")
+        .select(keys)
+        .unique()
+        .with_columns(pl.lit(True).alias("_is_out"))
+    )
+    pred_columns = [c for c in ranked.columns if c.startswith("pred_")]
+    flagged = ranked.join(out_games, on=keys, how="left")
+    return flagged.with_columns(
+        [pl.when(pl.col("_is_out")).then(pl.lit(0.0)).otherwise(pl.col(c)).alias(c) for c in pred_columns]
+    ).drop("_is_out")
+
+
 def player_profiles(players: pl.DataFrame) -> pl.DataFrame:
     """One row of bio details per player, from nflreadpy's player table."""
     return players.select([pl.col(src).alias(dst) for src, dst in PROFILE_COLUMNS.items()]).unique("player_id")
