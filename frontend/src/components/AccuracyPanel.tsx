@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { AccuracyFile, AccuracyWeek } from "@/lib/api";
+import type { AccuracyFile, AccuracyWeek, FullLogScore } from "@/lib/api";
 
 interface AccuracyPanelProps {
   accuracy: AccuracyFile;
@@ -49,6 +49,23 @@ function AccuracyTable({ weeks }: { weeks: AccuracyWeek[] }) {
   );
 }
 
+/** One line scoring every logged receiver, shown under the top-player table when it exists. */
+function FullLogNote({ fullLog }: { fullLog?: FullLogScore }) {
+  if (!fullLog || fullLog.mae == null || fullLog.baseline_mae == null || !fullLog.weeks) {
+    return null;
+  }
+  const { played, weeks, weeks_beating_baseline: ahead } = fullLog;
+  const model = formatValue(fullLog.mae);
+  const lastThree = formatValue(fullLog.baseline_mae);
+  return (
+    <p className="text-muted-foreground text-sm">
+      {`Across every receiver projected (${played} games in ${weeks} weeks): points off ` +
+        `${model} for the model and ${lastThree} for the last 3, ` +
+        `with the model ahead in ${ahead} of ${weeks} weeks.`}
+    </p>
+  );
+}
+
 /**
  * How predictions compared with actual results. Live results and replays stay visibly
  * separate, because only live predictions were saved before the games were played.
@@ -79,6 +96,7 @@ export function AccuracyPanel({ accuracy }: AccuracyPanelProps) {
               : " Not yet beating the last-3 average over 4 finished weeks."}
         </p>
         {live.weeks.length > 0 && <AccuracyTable weeks={live.weeks} />}
+        <FullLogNote fullLog={live.full_log} />
       </div>
 
       {replay && replay.weeks.length > 0 && (
@@ -89,6 +107,7 @@ export function AccuracyPanel({ accuracy }: AccuracyPanelProps) {
             a record of predictions made in advance.
           </p>
           <AccuracyTable weeks={replay.weeks} />
+          <FullLogNote fullLog={replay.full_log} />
         </div>
       )}
     </section>

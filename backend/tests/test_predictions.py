@@ -216,6 +216,28 @@ def test_score_predictions_scores_top_players_only_and_counts_who_played(monkeyp
     assert score["baseline_rank_correlation"] is not None
 
 
+def test_score_full_log_scores_every_player_who_played_in_finished_weeks(monkeypatch) -> None:
+    """Players outside the top N count too; a non-player and an unfinished week don't."""
+    monkeypatch.setattr(predictions, "TOP_N", 1)
+    log = pl.DataFrame(
+        {
+            "season": [2026] * 4,
+            "week": [5, 5, 5, 6],
+            "player_id": ["A", "B", "C", "A"],
+            "season_points": [90.0, 10.0, 5.0, 99.0],
+            "pred_ppr_points": [10.0, 4.0, 3.0, 50.0],
+            "base_ppr_points": [7.0, 4.0, 3.0, 50.0],
+        }
+    )
+    # C didn't play week 5; week 6 isn't finished, so A's 50-point miss there is ignored.
+    actuals = pl.DataFrame({"season": [2026] * 3, "week": [5, 5, 6], "player_id": ["A", "B", "A"], "ppr_points": [12.0, 6.0, 0.0]})
+
+    result = predictions.score_full_log(log, actuals, completed_weeks=[5])
+
+    # Errors 2 and 2 for the model, 5 and 2 for the baseline.
+    assert result == {"logged": 3, "played": 2, "weeks": 1, "weeks_beating_baseline": 1, "mae": 2.0, "baseline_mae": 3.5}
+
+
 def test_build_player_history_prefers_live_flags_replay_and_keeps_missed_games() -> None:
     def log(weeks: list[int], points: list[float]) -> pl.DataFrame:
         return pl.DataFrame({"season": [2026] * len(weeks), "week": weeks, "player_id": ["A"] * len(weeks), "pred_ppr_points": points})
