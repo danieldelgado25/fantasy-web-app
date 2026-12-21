@@ -303,6 +303,34 @@ def summarize_accuracy(scores: list[dict], gate: dict, completed_weeks: list[int
     return {"weeks": weeks, "passed": gate["passed"], "reason": gate.get("reason")}
 
 
+def score_full_log(log: pl.DataFrame, actuals: pl.DataFrame, completed_weeks: list[int]) -> dict:
+    """
+    Points accuracy over every logged player who played in a finished week, not only the
+    top TOP_N. A wider view of the track record; the gate still uses the top players.
+    Players with no actual result, usually because they didn't play, are counted but not
+    scored, as in score_predictions. A week counts as beaten when the model's points MAE
+    is below the baseline's.
+    """
+    finished = log.filter(pl.col("week").is_in(completed_weeks))
+    played = finished.join(actuals.select(*LOG_KEY, POINTS_STAT), on=LOG_KEY, how="inner")
+    summary = {"logged": finished.height, "played": played.height}
+    if played.height < 2:
+        return summary
+    predicted, baseline = f"pred_{POINTS_STAT}", f"base_{POINTS_STAT}"
+    # Per-week MAE for model and baseline, to count the weeks the model came out ahead.
+    weekly = played.group_by("week").agg(
+        (pl.col(predicted) - pl.col(POINTS_STAT)).abs().mean().alias("mae"),
+        (pl.col(baseline) - pl.col(POINTS_STAT)).abs().mean().alias("baseline_mae"),
+    )
+    return {
+        **summary,
+        "weeks": weekly.height,
+        "weeks_beating_baseline": weekly.filter(pl.col("mae") < pl.col("baseline_mae")).height,
+        "mae": _round_or_none(_mean_abs_error(played, predicted, POINTS_STAT)),
+        "baseline_mae": _round_or_none(_mean_abs_error(played, baseline, POINTS_STAT)),
+    }
+
+
 def _round_or_none(value: float | None) -> float | None:
     """Round for display, turning a missing or undefined number into None."""
     return None if value is None or math.isnan(value) else round(value, 2)
