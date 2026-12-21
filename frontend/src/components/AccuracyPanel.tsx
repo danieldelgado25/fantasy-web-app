@@ -49,8 +49,12 @@ function AccuracyTable({ weeks }: { weeks: AccuracyWeek[] }) {
   );
 }
 
-/** One line scoring every logged receiver, shown under the top-player table when it exists. */
-function FullLogNote({ fullLog }: { fullLog?: FullLogScore }) {
+/**
+ * One line scoring every logged receiver, shown under the top-player table when it exists.
+ * The prop is required but may be undefined: with exactOptionalPropertyTypes, an optional
+ * prop can't be passed `live.full_log`, which is undefined in older files.
+ */
+function FullLogNote({ fullLog }: { fullLog: FullLogScore | undefined }) {
   if (!fullLog || fullLog.mae == null || fullLog.baseline_mae == null || !fullLog.weeks) {
     return null;
   }
