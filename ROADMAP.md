@@ -96,9 +96,41 @@ Roster-based pivots and the player news monitor, described below. Next steps fro
 Scored from the full prediction log, weeks 9-15 live (885 scored WR games): MAE 4.83 vs 5.08 for the baseline, R² 0.34 vs 0.21, better in 6 of 7 weeks. The edge over the baseline (about 5%) hasn't grown since September. In order:
 - [x] Zero projections for WRs listed Out for the projected game. Before this, 16 of 168 top-24 projections in weeks 9-15 went to WRs with no stat line, and 10 of them were listed Out. Applied to the logged weeks, it would have cut those 16 to 6, with no wrongly zeroed player
 - [ ] Decide how to handle Questionable WRs, 4 of the remaining 6: keep the projection and flag it, or discount it. Test against the log before changing anything
+  - Tested on the log (2026-12-21), counting a missed game as 0 points, weeks 9-15 live then 2-8 replay. Script kept outside the repo; statuses from `injury_report_statuses`:
+
+    | Status for the projected game | Projections | Played | Points if played vs projected |
+    |---|---|---|---|
+    | Questionable | 48, 56 | 79%, 66% | 9.4 vs 9.5, 9.5 vs 8.9 |
+    | Did not practice, no game status | 13, 13 | 38%, 46% | 7.3 vs 9.7, 10.5 vs 9.0 |
+    | Doubtful | 2, 3 | 0 of 5 | none played |
+
+  - Questionable: when they play, the projection is about right, so the miss is only whether they play. Scaling by 0.7-0.8 lowered MAE on these rows by about 0.45 in both periods (5.82 to 5.36 live, 5.45 to 5.02 replay), but that turns a "points if active" number into an expected value, which reads oddly next to everyone else's. Leaning: keep the projection, keep the flag
+  - Doubtful: none of 5 played. Zeroing Doubtful like Out looks right, but 5 is too few to be sure and Doubtful was left out of the Out change on purpose. Needs a decision
+  - Did not practice: too few rows (26) to act on. Flag only
+  - Timing: the refresh runs at 08:17 and 14:17 UTC, so the runs on the morning of each game day come after the final report (Friday for Sunday games). Game-day changes such as inactives, about 90 minutes before kickoff, are missed. Not yet checked: how soon nflverse publishes the final report
 - [x] Score and publish the full log, not only the top 20 by season points (about 1 in 8 logged projections). Keep the top-20 gate as is; this adds a wider view next to it. `score_full_log` in `predictions.py`, shown as one line under each accuracy table. Weeks 9-14 live: MAE 4.77 vs 5.02, ahead in 5 of 6 weeks
 - [ ] Benchmark against a free consensus projection, saved before kickoff like this model's own. The source must allow automated use (Sleeper's terms don't). This decides whether the public site is worth growing; if it loses, the site's value is its open, frozen, self-scored log
-- [ ] Check calibration at the extremes: 20+ point games averaged a 13.0 projection, and the 3-6 point range ran about 0.5 high. Test a fix on 2023-2025 first, since big games are mostly touchdown luck (see Phase 5)
+  - First result (2026-12-21, script kept outside the repo): ranking only, against FantasyPros' weekly PPR WR consensus (ECR) from nflverse's archive (`load_ff_rankings("all")`, scraped each Friday). Each week used the last scrape before that Sunday and only players whose game came after it, so neither side saw the result. Pool: the consensus top 48 who played
+
+    | Weeks | Ranking: model | Ranking: last 3 | Ranking: consensus | Top-24 hits: model / consensus | Weeks model ranked better |
+    |---|---|---|---|---|---|
+    | 9-14 live | 0.37 | 0.28 | 0.48 | 15.3 / 16.2 | 0 of 6 |
+    | 2-8 replay | 0.35 | 0.27 | 0.41 | 15.4 / 15.6 | 1 of 7 |
+
+  - Consensus ranks better in every live week. The model covers about half the distance from the last-3 average to consensus. Picking the pool by the model's top 48 instead gave the same answer (live 0.40 vs 0.49)
+  - Not done yet: points accuracy. The archive keeps only ranks; FantasyPros' points projection (`r2p_pts`) is in `load_ff_rankings("week")`, which holds the current week only. Comparing points means saving that file each week before kickoff, like the prediction log
+  - Not checked: whether FantasyPros or DynastyProcess terms allow showing their numbers on the public site. Keep the comparison internal until that's known
+  - Re-ran the opportunity experiments (Phase 5) on 2026 weeks 1-14, since the gap to consensus is the condition set for revisiting them. Ranking change vs the current model, 2023-2025 then 2026, +/- standard error:
+    - Expected production (`load_ff_opportunity`): +0.009 +/- 0.007, then +0.016 +/- 0.008. Ahead in all four seasons, the only group that is. Points MAE unchanged, targets ranking about 0.01 worse
+    - Teammates ruled out: +0.009 +/- 0.005, then -0.001 +/- 0.006. No longer a candidate
+    - Every other group stayed within noise or got worse in 2026
+  - So expected production is worth a proper test as a model change, but at about +0.01-0.02 it closes a small part of the 0.10 gap to consensus. A model change restarts the four-week gate window (Phase 5)
+  - The build needed a workaround: nflverse's 2026 FTN charting file has a UTC datetime the other seasons lack, so `load_ftn_charting` over several seasons fails. Loading one season at a time and dropping the time zone fixes it; `opportunity_build.py` itself is unchanged
+- [x] Check calibration at the extremes: 20+ point games averaged a 13.0 projection, and the 3-6 point range ran about 0.5 high. Test a fix on 2023-2025 first, since big games are mostly touchdown luck (see Phase 5)
+  - Tested 2026-12-21 (script kept outside the repo): train on seasons before S, project S, for 2023-2026. Each fix was fit only on the previous season's held-out projections
+  - The model is already calibrated. Fitting actual points to projected points on the previous season gave slopes of 0.93-1.02 and intercepts near 0, so there is nothing to correct
+  - The 20+ figure was grouped by the result: grouping by actual points makes the top look under-projected for any calibrated model, because big games are mostly unforeseeable. Held-out 20+ games were projected 12.2-13.0 every season. Grouped by projection, the live log is within about 0.5 points in every range with 90+ games (3-6 projected ran 0.5 high)
+  - No fix held up. A linear refit or isotonic regression moved MAE by -0.03 to +0.06 with no consistent direction. Stretching projections 25% away from the mean raised RMSE every season (+0.06 to +0.11). Top-24 hits and ranking were unchanged or within noise. Nothing changes
 - [ ] Add TE, then RB, on the same pipeline. `stats.py` already combines stat groups by position; each needs its own baseline and gate
 
 Not a next step: teammate-absence features. The review suggested them, but they were already tested and stayed within noise (Phase 5 findings). Revisit only if the consensus benchmark shows a gap they could close.
