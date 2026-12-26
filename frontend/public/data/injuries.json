@@ -1,6 +1,87 @@
 {
- "generated_at": "2026-12-25T15:43:50+00:00",
+ "generated_at": "2026-12-26T14:54:34+00:00",
  "players": [
+  {
+   "player_id": "00-0037238",
+   "player_name": "Drake London",
+   "team": "ATL",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Limited practice \u00b7 Concussion",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0040930",
+   "player_name": "Camden Brown",
+   "team": "DAL",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Collarbone",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0041438",
+   "player_name": "Carnell Tate",
+   "team": "TEN",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Ankle",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0040727",
+   "player_name": "Tre Harris",
+   "team": "LAC",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Back",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0035719",
+   "player_name": "Deebo Samuel Sr.",
+   "team": "SF",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Shoulder",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0031408",
+   "player_name": "Mike Evans",
+   "team": "SF",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Achilles",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0036387",
+   "player_name": "Jalen Reagor",
+   "team": "MIA",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Groin",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0041099",
+   "player_name": "Barion Brown",
+   "team": "NO",
+   "week": 16,
+   "injury_status": "Out",
+   "injury_note": "Out \u00b7 Did not practice \u00b7 Knee",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
+  {
+   "player_id": "00-0040534",
+   "player_name": "Ke'Shawn Williams",
+   "team": "ARI",
+   "week": 16,
+   "injury_status": "Questionable",
+   "injury_note": "Questionable \u00b7 Limited practice \u00b7 Knee",
+   "first_seen": "2026-12-26T14:54:34+00:00"
+  },
   {
    "player_id": "00-0037742",
    "player_name": "Treylon Burks",
@@ -8,6 +89,15 @@
    "week": 16,
    "injury_status": "Out",
    "injury_note": "Out \u00b7 Did not practice \u00b7 Quadricep",
+   "first_seen": "2026-12-25T15:43:50+00:00"
+  },
+  {
+   "player_id": "00-0039491",
+   "player_name": "Jalen Coker",
+   "team": "CAR",
+   "week": 16,
+   "injury_status": "DNP",
+   "injury_note": "Questionable \u00b7 Did not practice \u00b7 Quadricep",
    "first_seen": "2026-12-25T15:43:50+00:00"
   },
   {
@@ -20,45 +110,18 @@
    "first_seen": "2026-12-25T15:43:50+00:00"
   },
   {
-   "player_id": "00-0039491",
-   "player_name": "Jalen Coker",
-   "team": "CAR",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Quadricep",
-   "first_seen": "2026-12-25T15:43:50+00:00"
-  },
-  {
-   "player_id": "00-0040930",
-   "player_name": "Camden Brown",
-   "team": "DAL",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Collarbone",
-   "first_seen": "2026-12-25T15:43:50+00:00"
-  },
-  {
-   "player_id": "00-0036963",
-   "player_name": "Amon-Ra St. Brown",
-   "team": "DET",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Ribs",
-   "first_seen": "2026-12-25T15:43:50+00:00"
-  },
-  {
-   "player_id": "00-0037156",
-   "player_name": "Irvin Charles",
-   "team": "SEA",
+   "player_id": "00-0041069",
+   "player_name": "Colbie Young",
+   "team": "CIN",
    "week": 16,
    "injury_status": "Questionable",
    "injury_note": "Questionable \u00b7 Limited practice \u00b7 Ribs",
    "first_seen": "2026-12-25T15:43:50+00:00"
   },
   {
-   "player_id": "00-0041069",
-   "player_name": "Colbie Young",
-   "team": "CIN",
+   "player_id": "00-0037156",
+   "player_name": "Irvin Charles",
+   "team": "SEA",
    "week": 16,
    "injury_status": "Questionable",
    "injury_note": "Questionable \u00b7 Limited practice \u00b7 Ribs",
@@ -80,60 +143,6 @@
    "week": 16,
    "injury_status": "Out",
    "injury_note": "Out \u00b7 Did not practice \u00b7 Knee",
-   "first_seen": "2026-12-24T15:42:37+00:00"
-  },
-  {
-   "player_id": "00-0041438",
-   "player_name": "Carnell Tate",
-   "team": "TEN",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Ankle",
-   "first_seen": "2026-12-24T15:42:37+00:00"
-  },
-  {
-   "player_id": "00-0035719",
-   "player_name": "Deebo Samuel Sr.",
-   "team": "SF",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Shoulder",
-   "first_seen": "2026-12-24T15:42:37+00:00"
-  },
-  {
-   "player_id": "00-0031408",
-   "player_name": "Mike Evans",
-   "team": "SF",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Achilles",
-   "first_seen": "2026-12-24T15:42:37+00:00"
-  },
-  {
-   "player_id": "00-0036387",
-   "player_name": "Jalen Reagor",
-   "team": "MIA",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Groin",
-   "first_seen": "2026-12-24T15:42:37+00:00"
-  },
-  {
-   "player_id": "00-0040727",
-   "player_name": "Tre Harris",
-   "team": "LAC",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Back",
-   "first_seen": "2026-12-24T15:42:37+00:00"
-  },
-  {
-   "player_id": "00-0041099",
-   "player_name": "Barion Brown",
-   "team": "NO",
-   "week": 16,
-   "injury_status": "DNP",
-   "injury_note": "Did not practice \u00b7 Knee",
    "first_seen": "2026-12-24T15:42:37+00:00"
   },
   {
@@ -164,15 +173,6 @@
    "first_seen": "2026-12-21T17:55:22+00:00"
   },
   {
-   "player_id": "00-0033307",
-   "player_name": "Kendrick Bourne",
-   "team": "ARI",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-12-16T03:44:15+00:00"
-  },
-  {
    "player_id": "00-0038559",
    "player_name": "Michael Wilson",
    "team": "ARI",
@@ -184,6 +184,15 @@
   {
    "player_id": "00-0038640",
    "player_name": "Jalen Brooks",
+   "team": "ARI",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-12-16T03:44:15+00:00"
+  },
+  {
+   "player_id": "00-0033307",
+   "player_name": "Kendrick Bourne",
    "team": "ARI",
    "week": 16,
    "injury_status": "IR",
@@ -245,18 +254,18 @@
    "first_seen": "2026-12-07T21:53:48+00:00"
   },
   {
-   "player_id": "00-0039342",
-   "player_name": "Xavier Legette",
-   "team": "CAR",
+   "player_id": "00-0039880",
+   "player_name": "Malik Washington",
+   "team": "MIA",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
    "first_seen": "2026-12-03T10:15:29+00:00"
   },
   {
-   "player_id": "00-0039880",
-   "player_name": "Malik Washington",
-   "team": "MIA",
+   "player_id": "00-0039342",
+   "player_name": "Xavier Legette",
+   "team": "CAR",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -290,36 +299,18 @@
    "first_seen": "2026-11-27T18:11:46+00:00"
   },
   {
+   "player_id": "00-0031381",
+   "player_name": "Davante Adams",
+   "team": "LA",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-23T20:14:27+00:00"
+  },
+  {
    "player_id": "00-0039751",
    "player_name": "Jordan Whittington",
    "team": "LA",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-23T20:14:27+00:00"
-  },
-  {
-   "player_id": "00-0039146",
-   "player_name": "Jayden Reed",
-   "team": "GB",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-23T20:14:27+00:00"
-  },
-  {
-   "player_id": "00-0039075",
-   "player_name": "Puka Nacua",
-   "team": "LA",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-23T20:14:27+00:00"
-  },
-  {
-   "player_id": "00-0038752",
-   "player_name": "Jake Bobo",
-   "team": "SEA",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -335,9 +326,27 @@
    "first_seen": "2026-11-23T20:14:27+00:00"
   },
   {
-   "player_id": "00-0031381",
-   "player_name": "Davante Adams",
+   "player_id": "00-0038752",
+   "player_name": "Jake Bobo",
+   "team": "SEA",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-23T20:14:27+00:00"
+  },
+  {
+   "player_id": "00-0039075",
+   "player_name": "Puka Nacua",
    "team": "LA",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-23T20:14:27+00:00"
+  },
+  {
+   "player_id": "00-0039146",
+   "player_name": "Jayden Reed",
+   "team": "GB",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -362,18 +371,18 @@
    "first_seen": "2026-11-17T17:37:55+00:00"
   },
   {
-   "player_id": "00-0039626",
-   "player_name": "Cole Burgess",
-   "team": "PIT",
+   "player_id": "00-0036988",
+   "player_name": "Josh Palmer",
+   "team": "BUF",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
    "first_seen": "2026-11-10T16:25:13+00:00"
   },
   {
-   "player_id": "00-0036988",
-   "player_name": "Josh Palmer",
-   "team": "BUF",
+   "player_id": "00-0039626",
+   "player_name": "Cole Burgess",
+   "team": "PIT",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -387,6 +396,78 @@
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
    "first_seen": "2026-11-09T18:49:04+00:00"
+  },
+  {
+   "player_id": "00-0034419",
+   "player_name": "Braxton Berrios",
+   "team": "NYG",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0039916",
+   "player_name": "Ricky Pearsall",
+   "team": "SF",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0039623",
+   "player_name": "Mason Tipton",
+   "team": "NO",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0041446",
+   "player_name": "Kendrick Law",
+   "team": "DET",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0041047",
+   "player_name": "Chris Brazzell II",
+   "team": "CAR",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0041035",
+   "player_name": "De'Zhaun Stribling",
+   "team": "SF",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0040953",
+   "player_name": "Jeff Caldwell",
+   "team": "KC",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0038104",
+   "player_name": "Tyquan Thornton",
+   "team": "KC",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
    "player_id": "00-0037837",
@@ -407,69 +488,6 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0039916",
-   "player_name": "Ricky Pearsall",
-   "team": "SF",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0040120",
-   "player_name": "Jimmy Holiday",
-   "team": "KC",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0040130",
-   "player_name": "Jayden Higgins",
-   "team": "HOU",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0040953",
-   "player_name": "Jeff Caldwell",
-   "team": "KC",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0041035",
-   "player_name": "De'Zhaun Stribling",
-   "team": "SF",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0041047",
-   "player_name": "Chris Brazzell II",
-   "team": "CAR",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0041446",
-   "player_name": "Kendrick Law",
-   "team": "DET",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
    "player_id": "00-0040138",
    "player_name": "Jaylin Noel",
    "team": "HOU",
@@ -479,27 +497,9 @@
    "first_seen": "2026-11-05T20:01:37+00:00"
   },
   {
-   "player_id": "00-0034419",
-   "player_name": "Braxton Berrios",
-   "team": "NYG",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0039623",
-   "player_name": "Mason Tipton",
-   "team": "NO",
-   "week": 16,
-   "injury_status": "IR",
-   "injury_note": "On a reserve list (IR, PUP or similar)",
-   "first_seen": "2026-11-05T20:01:37+00:00"
-  },
-  {
-   "player_id": "00-0038104",
-   "player_name": "Tyquan Thornton",
-   "team": "KC",
+   "player_id": "00-0040130",
+   "player_name": "Jayden Higgins",
+   "team": "HOU",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
@@ -527,6 +527,15 @@
    "player_id": "00-0035544",
    "player_name": "Tom Kennedy",
    "team": "DET",
+   "week": 16,
+   "injury_status": "IR",
+   "injury_note": "On a reserve list (IR, PUP or similar)",
+   "first_seen": "2026-11-05T20:01:37+00:00"
+  },
+  {
+   "player_id": "00-0040120",
+   "player_name": "Jimmy Holiday",
+   "team": "KC",
    "week": 16,
    "injury_status": "IR",
    "injury_note": "On a reserve list (IR, PUP or similar)",
