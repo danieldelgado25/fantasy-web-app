@@ -142,40 +142,40 @@ week,player_name,team,opponent_team,season_points,pred_targets,actual_targets,di
 16,Jaxon Smith-Njigba,SEA,LA,354.76,8.99,11,2.01,5.49,9,3.51,16.68,27.2,10.52
 16,CeeDee Lamb,DAL,JAX,297.6,8.18,8,-0.18,5.48,4,-1.48,15.37,11.2,-4.17
 16,Ja'Marr Chase,CIN,IND,275.7,10.2,5,-5.2,6.67,5,-1.67,18.52,14.0,-4.52
-16,Amon-Ra St. Brown,DET,NYG,263.4,7.95,,,5.49,,,15.36,,
+16,Amon-Ra St. Brown,DET,NYG,263.4,7.95,9,1.05,5.49,5,-0.49,15.36,15.4,0.04
 16,Christian Watson,GB,CHI,254.8,7.39,8,0.61,4.51,4,-0.51,12.82,10.06,-2.76
 16,Matthew Golden,GB,CHI,240.2,6.38,6,-0.38,3.84,4,0.16,11.77,16.5,4.73
 16,Tetairoa McMillan,CAR,PIT,238.4,8.03,15,6.97,5.05,10,4.95,15.33,21.7,6.37
 16,Chris Olave,NO,ARI,235.4,8.54,5,-3.54,5.21,3,-2.21,16.39,16.9,0.51
 16,Justin Jefferson,MIN,WAS,216.3,11.17,10,-1.17,7.47,6,-1.47,20.39,11.9,-8.49
 16,Tee Higgins,CIN,IND,212.9,5.76,2,-3.76,3.81,1,-2.81,11.26,7.3,-3.96
-16,Malik Nabers,NYG,DET,207.1,7.85,,,5.06,,,14.06,,
+16,Malik Nabers,NYG,DET,207.1,7.85,8,0.15,5.06,3,-2.06,14.06,6.6,-7.46
 16,Zay Flowers,BAL,CLE,206.5,7.99,10,2.01,5.45,5,-0.45,14.55,10.9,-3.65
 16,Drake London,ATL,TB,204.7,0.0,,,0.0,,,0.0,,
 16,George Pickens,DAL,JAX,202.6,8.81,15,6.19,5.31,10,4.69,15.84,31.3,15.46
-16,Jameson Williams,DET,NYG,196.7,7.03,,,4.76,,,14.85,,
+16,Jameson Williams,DET,NYG,196.7,7.03,6,-1.03,4.76,6,1.24,14.85,16.0,1.15
 16,Luther Burden III,CHI,GB,190.9,5.7,4,-1.7,4.12,3,-1.12,10.87,5.2,-5.67
 16,Rome Odunze,CHI,GB,179.4,6.61,2,-4.61,4.1,2,-2.1,12.67,9.6,-3.07
 16,Nico Collins,HOU,PHI,175.5,6.51,5,-1.51,3.94,3,-0.94,10.68,4.3,-6.38
 16,Garrett Wilson,NYJ,NE,174.9,7.28,8,0.72,4.61,7,2.39,13.34,25.6,12.26
 16,Carnell Tate,TEN,LV,172.2,0.0,,,0.0,,,0.0,,
 17,Jaxon Smith-Njigba,SEA,CAR,381.96,9.79,,,6.22,,,19.42,,
-17,CeeDee Lamb,DAL,NYG,308.8,7.7,,,4.97,,,14.81,,
-17,Ja'Marr Chase,CIN,BAL,289.7,9.42,,,6.33,,,18.39,,
-17,Christian Watson,GB,HOU,264.86,7.38,,,4.39,,,12.5,,
-17,Tetairoa McMillan,CAR,SEA,260.1,8.88,,,5.65,,,16.24,,
-17,Matthew Golden,GB,HOU,256.7,6.13,,,3.79,,,11.54,,
+17,CeeDee Lamb,DAL,NYG,308.8,7.7,,,4.98,,,14.9,,
+17,Ja'Marr Chase,CIN,BAL,289.7,9.4,,,6.33,,,18.43,,
+17,Amon-Ra St. Brown,DET,CHI,278.8,8.37,,,5.36,,,15.1,,
+17,Christian Watson,GB,HOU,264.86,7.37,,,4.37,,,12.41,,
+17,Tetairoa McMillan,CAR,SEA,260.1,8.88,,,5.66,,,16.26,,
+17,Matthew Golden,GB,HOU,256.7,6.12,,,3.77,,,11.45,,
 17,Chris Olave,NO,ATL,252.3,7.25,,,4.25,,,13.84,,
-17,George Pickens,DAL,NYG,233.9,9.28,,,5.88,,,17.01,,
+17,George Pickens,DAL,NYG,233.9,9.28,,,5.89,,,17.1,,
 17,Justin Jefferson,MIN,NYJ,228.2,10.54,,,6.72,,,17.97,,
-17,Tee Higgins,CIN,BAL,220.2,5.24,,,3.32,,,10.37,,
-17,Zay Flowers,BAL,CIN,217.4,8.39,,,5.39,,,14.67,,
+17,Tee Higgins,CIN,BAL,220.2,5.23,,,3.33,,,10.43,,
+17,Zay Flowers,BAL,CIN,217.4,8.41,,,5.38,,,14.62,,
+17,Malik Nabers,NYG,DAL,213.7,7.22,,,4.67,,,13.11,,
+17,Jameson Williams,DET,CHI,212.7,7.32,,,4.71,,,13.92,,
 17,Drake London,ATL,NO,204.7,7.63,,,4.77,,,13.46,,
 17,Garrett Wilson,NYJ,MIN,200.5,7.3,,,4.61,,,12.44,,
 17,Luther Burden III,CHI,DET,196.1,5.63,,,4.03,,,11.21,,
-17,Khalil Shakir,BUF,MIA,194.9,7.44,,,5.44,,,14.7,,
-17,Rome Odunze,CHI,DET,189.0,6.5,,,4.03,,,12.72,,
-17,Nico Collins,HOU,GB,179.8,6.2,,,3.94,,,10.19,,
-17,DJ Moore,BUF,MIA,176.3,6.26,,,4.15,,,12.44,,
-17,Carnell Tate,TEN,PIT,172.2,7.41,,,4.54,,,13.73,,
-17,Parker Washington,JAX,WAS,165.8,7.75,,,4.7,,,13.42,,
+17,Khalil Shakir,BUF,MIA,194.9,7.4,,,5.44,,,14.72,,
+17,Rome Odunze,CHI,DET,189.0,6.5,,,4.03,,,12.71,,
+17,Nico Collins,HOU,GB,179.8,6.19,,,3.92,,,10.1,,
