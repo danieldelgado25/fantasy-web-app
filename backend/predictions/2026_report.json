@@ -191,6 +191,27 @@
       {
         "week": 17,
         "predicted": 20,
+        "played": 3,
+        "targets_mae": 7.003333333333333,
+        "targets_baseline_mae": 6.4433333333333325,
+        "rec_mae": 3.646666666666667,
+        "rec_baseline_mae": 3.5566666666666666,
+        "rec_yds_mae": 70.30333333333333,
+        "rec_yds_baseline_mae": 72.22333333333334,
+        "rec_td_mae": 1.06,
+        "rec_td_baseline_mae": 1.11,
+        "carries_mae": 0.19333333333333333,
+        "carries_baseline_mae": 0.2233333333333333,
+        "rushing_yards_mae": 12.42,
+        "rushing_yards_baseline_mae": 12.556666666666667,
+        "ppr_points_mae": 15.13,
+        "ppr_points_baseline_mae": 14.920000000000002,
+        "rank_correlation": 1.0,
+        "baseline_rank_correlation": 1.0
+      },
+      {
+        "week": 18,
+        "predicted": 10,
         "played": 0
       }
     ],
